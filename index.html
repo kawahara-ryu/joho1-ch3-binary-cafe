@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2進数・16進数と脱力バイナリカフェ | 高校「情報I」第3章 体験ラボ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- フラッシュ＆判定コールアウト -->
+    <div id="cafe-flash" class="cafe-flash" aria-hidden="true"></div>
+    <div id="judge-callout" class="judge-callout" aria-live="polite">
+        <div id="judge-main" class="judge-main">☕ ORDER COMPLETE!!</div>
+        <div id="judge-sub" class="judge-sub">+350 PT</div>
+    </div>
+
+    <div class="cafe-shell">
+        <!-- トップHUD -->
+        <header class="cafe-hud">
+            <div class="hud-left">
+                <span class="cafe-pill">☕ CAFE // CH.3</span>
+                <div class="hud-title-wrap">
+                    <div class="hud-title">2進数・16進数と脱力バイナリカフェ</div>
+                    <div class="hud-specs mono">8-BIT SWITCH · HEX 0-F · SHIFT · 2'S COMPLEMENT</div>
+                </div>
+            </div>
+
+            <div class="hud-meters">
+                <div class="hud-stat">
+                    <small>SCORE</small>
+                    <strong id="hud-score" class="mono">0</strong>
+                </div>
+                <div class="hud-stat">
+                    <small>ORDER</small>
+                    <strong id="hud-progress" class="mono">0 / 4</strong>
+                </div>
+                <div class="hud-stat role-stat">
+                    <small>RANK</small>
+                    <strong id="hud-job">時給1,100円 深夜見習い</strong>
+                </div>
+            </div>
+
+            <nav class="hud-actions" aria-label="カフェツール">
+                <button type="button" class="hud-btn" id="btn-to-title">🏠 表紙</button>
+                <button type="button" class="hud-btn btn-gold" id="btn-open-mock">📋 共通テスト演習</button>
+                <button type="button" class="hud-btn btn-pink" id="btn-open-hub">🔥 特訓＆推し</button>
+                <button type="button" class="hud-btn" id="btn-open-memo">📝 メモ</button>
+                <button type="button" class="hud-btn" id="btn-open-proj">📺 投影</button>
+                <button type="button" class="hud-btn" id="btn-open-guide">📖 虎の巻</button>
+                <button type="button" class="hud-btn" id="btn-toggle-bgm">🎵 BGM:OFF</button>
+                <button type="button" class="hud-btn is-on" id="btn-toggle-se">🔊 SE:ON</button>
+            </nav>
+        </header>
+
+        <!-- ========== 1. タイトル画面 ========== -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card">
+                <div class="title-visual-col">
+                    <div class="cafe-frame">
+                        <span class="neon-badge mono">OPEN 24H · 0xFF ESPRESSO BAR</span>
+                        <img src="./binary_cafe_hero.jpg" alt="虚無ブロッコリーバリスタとタコさんウインナーのバイナリカフェ" class="hero-img">
+                    </div>
+
+                    <div class="mascot-talk">
+                        <div class="avatar-ring">
+                            <img src="./binary_broccoli_avatar.jpg" alt="虚無ブロッコリー店員" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="talk-bubble">
+                            <div class="talk-name">🥦 ワンオペ店員・虚無ブロッコリー（<span class="js-char-job">時給1,100円 深夜見習い</span>）</div>
+                            <p>「注文を全部0と1と16進数で頼まれて頭が沸騰してるブロ…早く4オーダーさばいてコタツで14時間寝たいブロ…」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="title-info-col">
+                    <div class="tag-row">
+                        <span class="tag-pill mint">☕ 2進↔10進スイッチ</span>
+                        <span class="tag-pill gold">🍰 4bit区切り16進(0-F)</span>
+                        <span class="tag-pill pink">🔄 シフト＆2の補数</span>
+                    </div>
+                    <h1 class="main-logo">
+                        <span class="logo-sub">高校「情報I」第3章 体験シミュレーター＆演習</span>
+                        2進数・16進数と<br><span class="cafe-gradient">脱力バイナリカフェ</span>
+                    </h1>
+                    <p class="lead-copy">
+                        8bitラテスイッチ盤・4bit色分け16進マジック・ビットシフト・2の補数生成マシンを<strong>ポチポチ触って体感</strong>！2026共通テスト追試（時刻ビット）＆2の補数も一撃攻略！
+                    </p>
+
+                    <button type="button" class="cta-start pulse-glow" id="btn-start-cafe">
+                        ☕ カフェを開店して基数変換を体感する（全4ステージ）
+                    </button>
+
+                    <div class="title-quick-grid">
+                        <button type="button" class="quick-btn gold" id="btn-title-mock">📋 共通テスト演習(2類題)</button>
+                        <button type="button" class="quick-btn pink" id="btn-title-redpen">🖍️ 勘違い赤ペン添削</button>
+                        <button type="button" class="quick-btn cyan" id="btn-title-speed">⚡ 60秒スピード検定</button>
+                        <button type="button" class="quick-btn lime" id="btn-title-wardrobe">👗 着せ替え＆実績</button>
+                    </div>
+
+                    <div class="title-mini-note">
+                        <span>🎯 2026追試(時刻ビット)・2025共テ模試(2の補数)・教科書p.6-7対応</span>
+                        <span>🎵 BGM: 魔王魂</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 2. メイン体験カフェ画面 ========== -->
+        <section id="screen-cafe" class="screen">
+            <div class="stage-tabs" role="tablist">
+                <button type="button" class="stage-tab active" data-stage="1" id="tab-stage-1">
+                    <span class="st-num">1</span>
+                    <span class="st-lbl">2進↔10進スイッチ</span>
+                    <span class="st-mark" id="mark-s1">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="2" id="tab-stage-2">
+                    <span class="st-num">2</span>
+                    <span class="st-lbl">4bit区切り16進</span>
+                    <span class="st-mark" id="mark-s2">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="3" id="tab-stage-3">
+                    <span class="st-num">3</span>
+                    <span class="st-lbl">シフト＆時刻bit</span>
+                    <span class="st-mark" id="mark-s3">未</span>
+                </button>
+                <button type="button" class="stage-tab" data-stage="4" id="tab-stage-4">
+                    <span class="st-num">4</span>
+                    <span class="st-lbl">2の補数マシン</span>
+                    <span class="st-mark" id="mark-s4">未</span>
+                </button>
+            </div>
+
+            <div class="cafe-workspace">
+                <!-- 左ペイン：8bitエスプレッソ・スイッチ盤 ＆ 2の補数マシン -->
+                <div class="cafe-left">
+                    <!-- STAGE 1-3 共用：8bit 3進数連動ボード -->
+                    <div class="machine-box" id="board-8bit">
+                        <div class="machine-head">
+                            <span class="mach-badge mono" id="mach-badge">STAGE 1 // 8-BIT BINARY BAR</span>
+                            <button type="button" class="mini-reset-btn" id="btn-clear-bits">↺ 全スイッチ 0</button>
+                        </div>
+
+                        <!-- 4bit×2 ブロックの8bit物理カップスイッチ -->
+                        <div class="nibbles-row">
+                            <div class="nibble-group hi">
+                                <div class="nibble-head mono">
+                                    <span>上位 4bit (×16の位)</span>
+                                    <strong id="hi-hex-val">HEX: 0</strong>
+                                </div>
+                                <div class="bits-grid" id="bits-hi"></div>
+                            </div>
+                            <div class="nibble-group lo">
+                                <div class="nibble-head mono">
+                                    <span>下位 4bit (×1の位)</span>
+                                    <strong id="lo-hex-val">HEX: 0</strong>
+                                </div>
+                                <div class="bits-grid" id="bits-lo"></div>
+                            </div>
+                        </div>
+
+                        <!-- リアルタイム3進数ディスプレイ -->
+                        <div class="radix-readout">
+                            <div class="radix-cell bin">
+                                <small>2進数 (BIN)</small>
+                                <strong id="read-bin" class="mono">0000 0000</strong>
+                            </div>
+                            <div class="radix-cell dec">
+                                <small>10進数 (DEC)</small>
+                                <strong id="read-dec" class="mono">0</strong>
+                            </div>
+                            <div class="radix-cell hex">
+                                <small>16進数 (HEX)</small>
+                                <strong id="read-hex" class="mono">00 (16)</strong>
+                            </div>
+                        </div>
+
+                        <div class="calc-formula-strip mono" id="calc-formula-strip">
+                            合計式：0（カップをタップして ON＝1 にしよう！）
+                        </div>
+
+                        <!-- STAGE 3専用 シフト操作バー -->
+                        <div class="shift-bar hidden" id="shift-bar">
+                            <button type="button" class="shift-btn primary" id="btn-shift-left">◀ 左シフト (×2倍)</button>
+                            <button type="button" class="shift-btn" id="btn-shift-right">▶ 右シフト (÷2)</button>
+                            <button type="button" class="shift-btn gold" id="btn-shift-reset">↺ 初期値 5 (00000101)</button>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 4専用：4bit 2の補数・マイナス生成マシン -->
+                    <div class="machine-box hidden" id="board-twos">
+                        <div class="machine-head">
+                            <span class="mach-badge mono">STAGE 4 // 4-BIT 2'S COMPLEMENT MACHINE</span>
+                            <div class="twos-src-btns">
+                                <button type="button" class="mini-reset-btn active" data-src="5">+5 (0101)</button>
+                                <button type="button" class="mini-reset-btn" data-src="3">+3 (0011)</button>
+                                <button type="button" class="mini-reset-btn" data-src="6">+6 (0110)</button>
+                            </div>
+                        </div>
+
+                        <div class="twos-stage-rows mono">
+                            <div class="twos-row active">
+                                <span class="tw-lbl">元の数 (正)</span>
+                                <div class="tw-bits" id="tw-orig-bits">0101</div>
+                                <span class="tw-dec" id="tw-orig-dec">= +5</span>
+                            </div>
+                            <div class="twos-row" id="tw-row-inv">
+                                <span class="tw-lbl">① 全ビット反転 (1の補数)</span>
+                                <div class="tw-bits" id="tw-inv-bits">----</div>
+                                <span class="tw-dec" id="tw-inv-dec">待機中</span>
+                            </div>
+                            <div class="twos-row" id="tw-row-add">
+                                <span class="tw-lbl">② ＋1する (2の補数!)</span>
+                                <div class="tw-bits" id="tw-add-bits">----</div>
+                                <span class="tw-dec" id="tw-add-dec">待機中</span>
+                            </div>
+                            <div class="twos-row" id="tw-row-chk">
+                                <span class="tw-lbl">③ 検算 (元 ＋ 補数)</span>
+                                <div class="tw-bits" id="tw-chk-bits">----</div>
+                                <span class="tw-dec" id="tw-chk-dec">待機中</span>
+                            </div>
+                        </div>
+
+                        <div class="twos-actions">
+                            <button type="button" class="shift-btn primary" id="btn-tw-inv">🔄 ① 全ビット反転</button>
+                            <button type="button" class="shift-btn gold" id="btn-tw-add" disabled>➕ ② +1して2の補数</button>
+                            <button type="button" class="shift-btn mint" id="btn-tw-chk" disabled>✅ ③ 足して0を検算</button>
+                        </div>
+                    </div>
+
+                    <!-- ブロッコリー店員の脱力つぶやき -->
+                    <div class="lab-talk">
+                        <div class="avatar-ring sm">
+                            <img src="./binary_broccoli_avatar.jpg" alt="虚無ブロッコリー店員" class="avatar-img">
+                            <span class="avatar-acc js-char-acc"></span>
+                        </div>
+                        <div class="lab-talk-txt" id="lab-mascot-msg">
+                            カップをタップして「1」にすると重みが足されるブロ！まずはオーダー通りに作ってみるブロ！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右ペイン：オーダーミッション＆確認クイズコンソール -->
+                <div class="cafe-right">
+                    <!-- STAGE 1 パネル -->
+                    <div class="ctrl-panel active" id="panel-stage-1">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 1 / 4 // 2進↔10進</span>
+                                <strong>重みスイッチで10進数オーダーを3連続調合せよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左のカップ（<code>128, 64, 32, 16, 8, 4, 2, 1</code>）をONにして、お題の10進数を作ってサーブしよう！
+                            </p>
+                        </div>
+
+                        <div class="order-ticket">
+                            <div class="ticket-head">
+                                <span>🧾 オーダー票（<strong id="s1-step-lbl">1 / 3</strong>）</span>
+                                <span class="ticket-hint" id="s1-hint-tag">ヒント：8 + 4 + 1</span>
+                            </div>
+                            <div class="ticket-target">
+                                <small>作る10進数：</small>
+                                <strong id="s1-target-num" class="mono">13</strong>
+                                <span class="ticket-now mono">現在：<b id="s1-cur-num">0</b></span>
+                            </div>
+                            <button type="button" class="action-submit" id="btn-s1-serve">☕ この2進ラテをサーブする！</button>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row"><label>💡 2の累乗・暗記チートバー</label></div>
+                            <div class="pow-strip mono">
+                                <span>2<sup>0</sup>=1</span><span>2<sup>1</sup>=2</span><span>2<sup>2</sup>=4</span><span>2<sup>3</sup>=8</span>
+                                <span>2<sup>4</sup>=16</span><span>2<sup>5</sup>=32</span><span>2<sup>6</sup>=64</span><span>2<sup>7</sup>=128</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 2 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-2">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 2 / 4 // 4bit区切り16進</span>
+                                <strong>上位4bit・下位4bitで16進オーダーを2連続調合せよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                2進数<strong>4桁 ＝ 16進数ちょうど1桁</strong>（<code>0〜9, A〜F</code>）！左の緑枠とピンク枠でそれぞれ4bitずつ作れば一撃だ！
+                            </p>
+                        </div>
+
+                        <div class="order-ticket">
+                            <div class="ticket-head">
+                                <span>🧾 16進オーダー票（<strong id="s2-step-lbl">1 / 2</strong>）</span>
+                                <span class="ticket-hint" id="s2-hint-tag">5(0101) と E=14(1110)</span>
+                            </div>
+                            <div class="ticket-target">
+                                <small>作る16進数：</small>
+                                <strong id="s2-target-hex" class="mono">5E (16)</strong>
+                                <span class="ticket-now mono">現在：<b id="s2-cur-hex">00</b></span>
+                            </div>
+                            <button type="button" class="action-submit" id="btn-s2-serve">🍰 この16進スイーツをサーブ！</button>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row"><label>🔤 16進アルファベット対応（A=10〜F=15）</label></div>
+                            <div class="hex-map mono">
+                                <span><b>A</b>=10(1010)</span><span><b>B</b>=11(1011)</span><span><b>C</b>=12(1100)</span>
+                                <span><b>D</b>=13(1101)</span><span><b>E</b>=14(1110)</span><span><b>F</b>=15(1111)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 3 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-3">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 3 / 4 // シフト＆2026追試型</span>
+                                <strong>左シフトを2回試して、時刻の最小ビット数を攻略せよ！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                まず左の <code>◀ 左シフト (×2倍)</code> を2回押して <code>5 → 10 → 20</code>（4倍！）を目撃し、2026共通テスト追試 問1aに挑戦しよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row">
+                                <label>📊 シフト観察ログ</label>
+                                <span id="s3-shift-cnt" class="val-pill mint mono">左シフト実行：0 / 2回</span>
+                            </div>
+                            <div class="checker-readout mono" id="s3-shift-log">
+                                左へ1桁ずらす(空いた右端に0)＝2倍、2桁ずらす＝4倍！右へ1桁ずらす＝1/2倍！
+                            </div>
+                        </div>
+
+                        <div class="check-card">
+                            <div class="check-q" id="s3-quiz-q">🔒 まず左下の「◀ 左シフト (×2倍)」ボタンを2回押してみよう！</div>
+                            <div class="check-opts" id="s3-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <!-- STAGE 4 パネル -->
+                    <div class="ctrl-panel" id="panel-stage-4">
+                        <div class="mission-box">
+                            <div class="mission-head">
+                                <span class="m-pill">MISSION 4 / 4 // 2の補数(2025模試型)</span>
+                                <strong>「反転 → ＋1 → 検算0」を実行して負数表現を完全制覇！</strong>
+                            </div>
+                            <p class="mission-desc">
+                                左の2の補数マシンで<strong>①反転 → ②+1 → ③検算</strong>の3ボタンを順に押し、なぜ「足すと0になる」のか体感しよう！
+                            </p>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <div class="ctrl-label-row"><label>⚠️ 4bit 2の補数の秘密（-8〜+7）</label></div>
+                            <div class="checker-readout mono">
+                                先頭が0＝正/0（0000=0 〜 0111=+7）／ 先頭が1＝負（1111=-1 〜 1000=-8）
+                            </div>
+                        </div>
+
+                        <div class="check-card">
+                            <div class="check-q" id="s4-quiz-q">🔒 まず左のマシンで ①反転 → ②+1 → ③検算 の3ステップを完了させよう！</div>
+                            <div class="check-opts" id="s4-quiz-opts"></div>
+                        </div>
+                    </div>
+
+                    <div class="stage-footer-bar">
+                        <button type="button" class="footer-nav-btn" id="btn-prev-stage">◀ 前へ</button>
+                        <button type="button" class="footer-nav-btn primary" id="btn-next-stage">STAGE 2 へ進む ▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 3. クリア＆認定免許証画面 ========== -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-wrap">
+                <div class="clear-top-grid">
+                    <div class="clear-banner-col">
+                        <img src="./binary_cafe_clear.jpg" alt="虚無ブロッコリー店員とタコさんウインナーのクリア祝賀" class="clear-hero-img">
+                        <div class="clear-quote">
+                            「全4オーダー完遂したブロ…名誉バリスタ賞より今すぐ温かいコタツで14時間爆睡したいブロ…」
+                        </div>
+                        <div id="stamp-synced-chip" class="stamp-chip"></div>
+                    </div>
+                    <div class="clear-license-col">
+                        <div id="clear-license-slot"></div>
+                    </div>
+                </div>
+
+                <div class="clear-actions-row">
+                    <button type="button" class="quick-btn gold" id="btn-clear-mock">📋 共通テスト演習(2類題)に挑戦！</button>
+                    <button type="button" class="quick-btn pink" id="btn-clear-redpen">🖍️ 勘違い答案・赤ペン添削</button>
+                    <button type="button" class="quick-btn cyan" id="btn-clear-speed">⚡ 60秒スピード検定</button>
+                    <button type="button" class="quick-btn lime" id="btn-clear-back">🔁 カフェに戻って再実験</button>
+                </div>
+
+                <div id="clear-karte-slot"></div>
+                <div id="clear-passcode-slot"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
